@@ -20,7 +20,6 @@ const EditorsPick = () => {
 
         {/* GRID */}
         <div className="grid gap-6 md:grid-cols-3">
-
           {/* MEN */}
           <div className="relative h-[600px] overflow-hidden group cursor-pointer">
             <img
@@ -38,19 +37,19 @@ const EditorsPick = () => {
           </div>
 
           {/* WOMEN */}
-          <div className="relative h-[600px] overflow-hidden group cursor-pointer">
-            <img
-              src={womenImage}
-              alt="Women"
-              className="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-110"
-            />
+            <div className="relative h-[600px] overflow-hidden group cursor-pointer">
+                <img
+                  src={womenImage}
+                  alt="Women"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-110"
+                  />
 
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-500" />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-500" />
 
-            <button className="absolute bottom-6 left-6 bg-white px-6 py-2 text-sm font-semibold shadow-md z-10 transition-transform duration-300 group-hover:-translate-y-1">
-              WOMEN
-            </button>
-          </div>
+                  <button className="absolute bottom-6 left-6 bg-white px-6 py-2 text-sm font-semibold shadow-md z-10 transition-transform duration-300 group-hover:-translate-y-1">
+                       WOMEN
+                   </button>
+                   </div>
 
           {/* RIGHT COLUMN */}
           <div className="grid gap-6">
@@ -83,6 +82,7 @@ const EditorsPick = () => {
               <button className="absolute bottom-6 left-6 bg-white px-6 py-2 text-sm font-semibold shadow-md z-10 transition-transform duration-300 group-hover:-translate-y-1">
                 KIDS
               </button>
+
             </div>
 
           </div>

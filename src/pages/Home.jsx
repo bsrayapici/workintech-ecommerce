@@ -1,6 +1,8 @@
 import React from "react";
 import Hero from "../components/hero/Hero";
 import EditorsPick from "../components/editorsPick/EditorsPick";
+import BestSeller from "../components/bestSeller/BestSeller";
+
 
 
 const Home = () => {
@@ -8,6 +10,7 @@ const Home = () => {
     <div>
       <Hero />
       <EditorsPick />
+      <BestSeller />
     </div>
   );
 };
