@@ -1,33 +1,53 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ShoppingCart, User, Menu, X } from "lucide-react";
+import {
+  Search,
+  ShoppingCart,
+  User,
+  Menu,
+  X,
+  Instagram,
+  Youtube,
+  Facebook,
+  Twitter,
+} from "lucide-react";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="w-full">
+    <header className="w-full relative">
 
       {/* TOP BAR */}
-      <div className="hidden md:flex bg-[#252B42] text-white">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-2 flex justify-between">
-          <div className="flex gap-4">
+      <div className="hidden md:flex bg-[#252B42] text-white text-sm">
+        <div className="max-w-[1200px] mx-auto w-full px-4 md:px-6 py-2 flex justify-between items-center">
+
+          {/* LEFT */}
+          <div className="flex items-center gap-6">
             <span>📞 (225) 555-0118</span>
             <span>✉️ michelle.rivera@example.com</span>
           </div>
-          <div className="hidden md:flex gap-4">
-            <span>Follow Us :</span>
-            <span>Instagram</span>
-            <span>Youtube</span>
-            <span>Facebook</span>
-            <span>Twitter</span>
+
+          {/* CENTER TEXT */}
+          <div className="hidden lg:block">
+            <span>Follow Us and get a chance to win 80% off</span>
           </div>
+
+          {/* RIGHT */}
+          <div className="flex items-center gap-3">
+            <span className="mr-2">Follow Us :</span>
+            <Instagram size={16} />
+            <Youtube size={16} />
+            <Facebook size={16} />
+            <Twitter size={16} />
+          </div>
+
         </div>
       </div>
 
       {/* NAVBAR */}
       <div className="bg-white border-b">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1200px] mx-auto w-full px-4 md:px-6 h-[58px] flex items-center justify-between">
 
           {/* LOGO */}
           <Link to="/" className="text-xl font-bold">
@@ -44,37 +64,35 @@ const Header = () => {
 
           {/* RIGHT ICONS */}
           <div className="flex items-center gap-4">
+
             <Search size={20} className="hidden md:block cursor-pointer" />
             <ShoppingCart size={20} className="cursor-pointer" />
             <User size={20} className="hidden md:block cursor-pointer" />
 
-            {/* HAMBURGER (mobile only) */}
+            {/* MOBILE MENU BUTTON */}
             <button
-              onClick={() => setIsOpen(true)}
+              onClick={() => setIsOpen(!isOpen)}
               className="md:hidden"
             >
-              <Menu size={24} />
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
+
           </div>
         </div>
       </div>
 
-      {/* MOBILE MENU OVERLAY */}
+      {/* MOBILE DROPDOWN MENU */}
       {isOpen && (
-        <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center gap-8 text-lg">
-          <button
-            onClick={() => setIsOpen(false)}
-            className="absolute top-6 right-6"
-          >
-            <X size={28} />
-          </button>
-
-          <Link to="/" onClick={() => setIsOpen(false)}>Home</Link>
-          <Link to="/shop" onClick={() => setIsOpen(false)}>Shop</Link>
-          <Link to="/about" onClick={() => setIsOpen(false)}>About</Link>
-          <Link to="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
+        <div className="md:hidden absolute top-[58px] left-0 w-full bg-white shadow-md z-40">
+          <div className="flex flex-col items-center gap-6 py-8 text-lg font-medium">
+            <Link to="/" onClick={() => setIsOpen(false)}>Home</Link>
+            <Link to="/shop" onClick={() => setIsOpen(false)}>Shop</Link>
+            <Link to="/about" onClick={() => setIsOpen(false)}>About</Link>
+            <Link to="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
+          </div>
         </div>
       )}
+
     </header>
   );
 };
